@@ -1,0 +1,8 @@
+package com.tracking.utils;
+
+public enum TrackingStatus {
+	
+	CREATED, PICKED_UP, IN_TRANSIT, ARRIVED_AT_FACILITY, OUT_FOR_DELIVERY,
+	DELIVERED, DELIVERY_FAILED, RETURN_TO_ORIGIN, RETURNED
+
+}

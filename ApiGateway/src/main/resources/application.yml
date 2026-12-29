@@ -1,0 +1,38 @@
+
+spring:
+  application:
+    name: ApiGateway
+
+  cloud:
+    gateway:
+      server:
+         webmvc:
+          routes:
+            - id: ShipmentService
+              uri: lb://ShipmentService
+              predicates:
+                - Path=/api/shipments/**
+              filters:
+                - RewritePath=/api/shipments/(?<segment>.*), /shipment/${segment}
+
+            - id: TrackingServices
+              uri: lb://TrackingServices
+              predicates:
+                - Path=/api/tracking/**
+              filters:
+                - RewritePath=/api/tracking/(?<segment>.*), /tracking/${segment}
+
+            - id: NotificationServices
+              uri: lb://NotificationServices
+              predicates:
+                - Path=/api/notifications/**
+              filters:
+                - RewritePath=/api/notifications/(?<segment>.*), /notification/${segment}
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

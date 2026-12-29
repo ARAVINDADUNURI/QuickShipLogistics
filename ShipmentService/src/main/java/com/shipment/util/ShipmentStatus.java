@@ -1,0 +1,8 @@
+package com.shipment.util;
+
+public enum ShipmentStatus {
+	
+	PENDING,CREATED,CONFIRMED,IN_TRANSIT,PICKED_UP,
+	AT_WAREHOUSE, OUT_FOR_DELIVERY,DELIVERED,RETURNED, CANCELLED
+
+}

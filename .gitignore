@@ -1,0 +1,26 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+
+# IDE
+.classpath
+.project
+.settings/
+.metadata/
+.idea/
+*.iml
+
+# Sensitive files
+.env
+.env.*
+application-local.properties
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
